@@ -1,7 +1,9 @@
+import datetime as dt
 import re
 from collections.abc import Sequence
 from dataclasses import asdict
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from jnv_cli.types.alarms import (
     Alarms,
@@ -200,13 +202,17 @@ def build_datacom_alarm_table(raw_alarms: list[str]) -> list[str]:
         if match_time is not None:
             time = match_time.group()
 
+        time_normalized = time[:-6] + "+00:00"
+        time_utc = dt.datetime.fromisoformat(time_normalized)
+        time_local = time_utc.astimezone(ZoneInfo("America/Bahia"))
+
         alarms.append(
             DatacomAlarm(
                 type=type_,
                 source_value=source_value,
                 name=name,
                 info=info,
-                time=time,
+                time=str(time_local),
                 unstable=unstable,
                 severity=severity,
             )

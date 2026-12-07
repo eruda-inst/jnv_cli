@@ -7,7 +7,7 @@ from typing import ClassVar
 from jnv_cli.types.colors import RGBColor
 from jnv_cli.types.keys import Keys
 
-TITLE = "JNV (Jacobina Network Viewer) v1.18.2"
+TITLE = "JNV (Jacobina Network Viewer) v1.18.3"
 CREDITS = "Desenvolvido pelo setor de inovação da Newnet"
 
 
